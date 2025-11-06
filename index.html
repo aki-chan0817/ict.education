@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 かんじのもり 🌸</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f9f1;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        #app {
+            width: 600px;
+            max-width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 40px 0;
+        }
+        .grade-button {
+            font-size: 16px;
+            background-color: #b9e8b5;
+            border: none;
+            padding: 12px 0;
+            width: 250px;
+            margin: 6px auto;
+            display: block;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .grade-button:hover {
+            background-color: #a5d99f;
+        }
+        .question-info {
+            font-size: 16px;
+            margin: 20px 0;
+        }
+        .sentence-box {
+            font-size: 22px;
+            background-color: #f4f9f1;
+            border: none;
+            padding: 20px;
+            margin: 40px auto;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .underline {
+            text-decoration: underline;
+        }
+        input {
+            font-size: 18px;
+            padding: 10px;
+            width: 300px;
+            margin: 10px auto;
+            display: block;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+        input::placeholder {
+            color: gray;
+        }
+        .result {
+            font-size: 16px;
+            margin: 10px 0;
+            min-height: 30px;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+        button {
+            font-size: 16px;
+            padding: 12px 30px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .answer-btn {
+            background-color: #ffeb99;
+        }
+        .answer-btn:hover {
+            background-color: #ffe680;
+        }
+        .next-btn {
+            background-color: #b0d6ff;
+        }
+        .next-btn:hover {
+            background-color: #99c9ff;
+        }
+        .finish-title {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 60px 0;
+        }
+        .menu-btn {
+            background-color: #b9e8b5;
+            font-size: 18px;
+        }
+        .menu-btn:hover {
+            background-color: #a5d99f;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        const kanjiQuestions = {
+            "1年生": [
+                {sentence: "大きなイヌ。", kanji: "大", reading: "おお"},
+                {sentence: "小さい声。", kanji: "小", reading: "ちい"},
+                {sentence: "あめを九つたべた。", kanji: "九", reading: "ここの"},
+                {sentence: "男の子のわらいごえ。", kanji: "男", reading: "おとこ"},
+                {sentence: "さんすうの学しゅう。", kanji: "学", reading: "がく"},
+                {sentence: "日の出をみる。", kanji: "日", reading: "ひ"},
+                {sentence: "じてん車をこぐ。", kanji: "車", reading: "しゃ"},
+                {sentence: "なつ休み。", kanji: "休", reading: "やす"},
+                {sentence: "夕ごはんをたべる。", kanji: "夕", reading: "ゆう"},
+                {sentence: "音がくの先生。", kanji: "音", reading: "おん"}
+            ],
+            "2年生": [
+                {sentence: "ともだちに会う。", kanji: "会", reading: "あ"},
+                {sentence: "海でおよぐ。", kanji: "海", reading: "うみ"},
+                {sentence: "教科書を読む。", kanji: "教", reading: "きょう"},
+                {sentence: "頭がいたい。", kanji: "頭", reading: "あたま"},
+                {sentence: "ふかい谷。", kanji: "谷", reading: "たに"},
+                {sentence: "名前を記す。", kanji: "記", reading: "しる"},
+                {sentence: "主語を探す。", kanji: "語", reading: "ご"},
+                {sentence: "車が止まる。", kanji: "止", reading: "と"},
+                {sentence: "船にのる。", kanji: "船", reading: "ふね"},
+                {sentence: "原っぱであそぶ。", kanji: "原", reading: "はら"}
+            ],
+            "3年生": [
+                {sentence: "ゆう名な詩を読む。", kanji: "詩", reading: "し"},
+                {sentence: "黄金に輝く金閣寺。", kanji: "黄金", reading: "おうごん"},
+                {sentence: "おもしろい物語。", kanji: "物語", reading: "ものがたり"},
+                {sentence: "かきが実る。", kanji: "実", reading: "みの"},
+                {sentence: "まほうの館。", kanji: "館", reading: "やかた"},
+                {sentence: "問いに答える。", kanji: "問", reading: "と"},
+                {sentence: "農家のおじさん。", kanji: "農家", reading: "のうか"},
+                {sentence: "相手に伝える。", kanji: "相手", reading: "あいて"},
+                {sentence: "形を整える。", kanji: "整", reading: "ととの"},
+                {sentence: "新たな発見。", kanji: "発見", reading: "はっけん"}
+            ],
+            "4年生": [
+                {sentence: "季節に関する言葉。", kanji: "季節", reading: "きせつ"},
+                {sentence: "節目の年。", kanji: "節", reading: "ふし"},
+                {sentence: "お米が配給される。", kanji: "配給", reading: "はいきゅう"},
+                {sentence: "最も古い寺。", kanji: "最", reading: "もっと"},
+                {sentence: "昨日の出来事。", kanji: "昨日", reading: "きのう"},
+                {sentence: "信号が赤だ。", kanji: "信号", reading: "しんごう"},
+                {sentence: "図書館にある資料。", kanji: "資料", reading: "しりょう"},
+                {sentence: "友達とあそぶ。", kanji: "友達", reading: "ともだち"},
+                {sentence: "夏休みの半ば。", kanji: "半", reading: "なか"},
+                {sentence: "海底の生き物を調査する。", kanji: "海底", reading: "かいてい"}
+            ],
+            "5年生": [
+                {sentence: "学校の校舎。", kanji: "校舎", reading: "こうしゃ"},
+                {sentence: "家と学校を往復する。", kanji: "往復", reading: "おうふく"},
+                {sentence: "馬が暴れる。", kanji: "暴", reading: "あば"},
+                {sentence: "土地を肥やす。", kanji: "肥", reading: "こ"},
+                {sentence: "豊かな心情。", kanji: "情", reading: "じょう"},
+                {sentence: "明るい態度。", kanji: "態", reading: "たい"},
+                {sentence: "司会を任せる。", kanji: "司会", reading: "しかい"},
+                {sentence: "画像を加工する。", kanji: "像", reading: "ぞう"},
+                {sentence: "原因が分かる。", kanji: "原因", reading: "げんいん"},
+                {sentence: "コードを接続する。", kanji: "接続", reading: "せつぞく"}
+            ],
+            "6年生": [
+                {sentence: "姿勢を正す。", kanji: "姿勢", reading: "しせい"},
+                {sentence: "胸がドキドキする。", kanji: "胸", reading: "むね"},
+                {sentence: "布が垂れ下がる。", kanji: "垂", reading: "た"},
+                {sentence: "視線を感じる。", kanji: "視線", reading: "しせん"},
+                {sentence: "乱暴な発言だ。", kanji: "乱暴", reading: "らんぼう"},
+                {sentence: "テスト範囲を確認する。", kanji: "確認", reading: "かくにん"},
+                {sentence: "純白のウエディングドレス。", kanji: "純白", reading: "じゅんぱく"},
+                {sentence: "ワクチンを注射する。", kanji: "注射", reading: "ちゅうしゃ"},
+                {sentence: "電源を切る。", kanji: "源", reading: "げん"},
+                {sentence: "密接な関係。", kanji: "密接", reading: "みっせつ"}
+            ]
+        };
+
+        let currentGrade = '';
+        let questions = [];
+        let currentIndex = 0;
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function showMenu() {
+            const app = document.getElementById('app');
+            app.innerHTML = '<h1>🌳 かんじのもり 🌳</h1>';
+            
+            for (const grade in kanjiQuestions) {
+                const btn = document.createElement('button');
+                btn.className = 'grade-button';
+                btn.textContent = grade;
+                btn.onclick = () => startQuiz(grade);
+                app.appendChild(btn);
+            }
+        }
+
+        function startQuiz(grade) {
+            currentGrade = grade;
+            questions = shuffle(kanjiQuestions[grade]);
+            currentIndex = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const app = document.getElementById('app');
+            const q = questions[currentIndex];
+            
+            const sentence = q.sentence;
+            const kanji = q.kanji;
+            const index = sentence.indexOf(kanji);
+            
+            const before = sentence.substring(0, index);
+            const after = sentence.substring(index + kanji.length);
+            
+            app.innerHTML = `
+                <div class="question-info">(${currentIndex + 1}/${questions.length}) のもんだい</div>
+                <div class="sentence-box">
+                    ${before}<span class="underline">${kanji}</span>${after}
+                </div>
+                <input type="text" id="answer-input" placeholder="ひらがなで入力してね">
+                <div class="result" id="result"></div>
+                <button class="answer-btn" id="answer-btn">こたえる</button>
+                <button class="next-btn" id="next-btn">▶ 次へ</button>
+            `;
+            
+            const input = document.getElementById('answer-input');
+            const answerBtn = document.getElementById('answer-btn');
+            const nextBtn = document.getElementById('next-btn');
+            
+            input.focus();
+            
+            answerBtn.onclick = checkAnswer;
+            nextBtn.onclick = nextQuestion;
+            
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const result = document.getElementById('result');
+                    if (!result.textContent) {
+                        checkAnswer();
+                    } else {
+                        nextQuestion();
+                    }
+                }
+            });
+        }
+
+        function checkAnswer() {
+            const q = questions[currentIndex];
+            const input = document.getElementById('answer-input');
+            const result = document.getElementById('result');
+            const ans = input.value.trim();
+            
+            if (ans === q.reading) {
+                result.textContent = '💮 正解！';
+                result.className = 'result correct';
+            } else {
+                result.textContent = `❌ 不正解！ 正しくは「${q.reading}」`;
+                result.className = 'result incorrect';
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex + 1 < questions.length) {
+                currentIndex++;
+                showQuestion();
+            } else {
+                showFinish();
+            }
+        }
+
+        function showFinish() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="finish-title">✨おつかれさまでした✨</div>
+                <button class="menu-btn" onclick="showMenu()">🏠 メニューにもどる</button>
+            `;
+        }
+
+        // 初期化
+        showMenu();
+    </script>
+</body>
+</html>
